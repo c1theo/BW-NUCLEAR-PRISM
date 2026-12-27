@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: If you use BW-NUCLEAR-PRISM, please cite this work.
+title: "BW-NUCLEAR-PRISM: Conservation-Law Residual Anchoring and One-Sided Conformal Safety Margins Across Six Nuclear Reactor, Radiation Shielding, and Fusion Engineering Disciplines"
+authors:
+  - family-names: Coleman
+    given-names: Theo
+    affiliation: BespokeWorks AI Ltd
+date-released: 2026-12-27
+version: 1.0.0
+license: Apache-2.0
+url: https://github.com/c1theo/BW-NUCLEAR-PRISM

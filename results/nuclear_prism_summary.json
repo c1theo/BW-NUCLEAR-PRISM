@@ -1,0 +1,724 @@
+{
+  "benchmark": "BW-NUCLEAR-PRISM",
+  "method": "OP-22B",
+  "n_disciplines": 6,
+  "n_train_per_disc": 90,
+  "n_cal_per_disc": 40,
+  "n_test_per_disc": 60,
+  "total_unseen_test_cases_per_model": 360,
+  "total_evaluations": 2880,
+  "runtime_seconds": 453.3765826000017,
+  "cloud_spend_usd": 0.0,
+  "live_corruption_max_drift": 0.0,
+  "physics_verification": {
+    "Core2G_Reflected_Peaking": {
+      "y_hf": 1.4221071549607804,
+      "y_coarse": 2.150936952198647,
+      "coarse_err_pct": 51.2499915843519,
+      "conservation_err": 4.66654048701132e-14,
+      "hf_ms": 104.9193000071682,
+      "passed_1e8": true,
+      "diag": {
+        "k_eff": 1.0083393570891193,
+        "eig_err": 4.66654048701132e-14,
+        "bal_err": 0.0
+      }
+    },
+    "Kinetics6G_XeDoppler_Surge": {
+      "y_hf": 4.121323891439938,
+      "y_coarse": 2.9102745535714285,
+      "coarse_err_pct": 29.384959051237885,
+      "conservation_err": 1.4153651573478913e-15,
+      "hf_ms": 1520.803999970667,
+      "passed_1e8": true,
+      "diag": {
+        "T_f_peak_K": 1071.502877477437,
+        "energy_err": 1.4153651573478913e-15,
+        "n_fev": 3358
+      }
+    },
+    "FuelPin_Subchannel_DNBR": {
+      "y_hf": 2.4126549924081684,
+      "y_coarse": 3.234298858992752,
+      "coarse_err_pct": 34.055588932940125,
+      "conservation_err": 1.2650696298878284e-15,
+      "hf_ms": 35.743099986575544,
+      "passed_1e8": true,
+      "diag": {
+        "T_cl_max_K": 1566.8518247102345,
+        "x_exit": 0.02044169565323531,
+        "axial_err": 1.2650696298878284e-15,
+        "radial_err": 1.9432299462346836e-16
+      }
+    },
+    "ShieldSN_MultiLayer_Dose": {
+      "y_hf": 0.03461600763355017,
+      "y_coarse": 0.013141805602216398,
+      "coarse_err_pct": 62.03546711296875,
+      "conservation_err": 2.1089697575362889e-16,
+      "hf_ms": 50.592300016433,
+      "passed_1e8": true,
+      "diag": {
+        "J_exit_1": 21.266844865897866,
+        "J_exit_2": 6.871059232724121,
+        "bal_err_g1": 1.1193780944897578e-16,
+        "bal_err_g2": 2.1089697575362889e-16
+      }
+    },
+    "Tokamak_GradShafranov_q95": {
+      "y_hf": 3.2765679918182467,
+      "y_coarse": 1.2211981566820274,
+      "coarse_err_pct": 62.729350963220675,
+      "conservation_err": 5.788509710862515e-14,
+      "hf_ms": 66.84559996938333,
+      "passed_1e8": true,
+      "diag": {
+        "psi_max": 14.453691057352557,
+        "R_ax": 6.526153846153846,
+        "pde_err": 5.788509710862515e-14,
+        "cur_err": 0.0
+      }
+    },
+    "Divertor_ELM_PeakTemp": {
+      "y_hf": 1355.3618368523676,
+      "y_coarse": 818.4560050764417,
+      "coarse_err_pct": 39.613468313584235,
+      "conservation_err": 4.7118732017084487e-14,
+      "hf_ms": 274.91350000491366,
+      "passed_1e8": true,
+      "diag": {
+        "Q_in_kJm2": 1126.6302058772376,
+        "T_back_final_K": 520.0000000266316,
+        "energy_err": 4.7118732017084487e-14
+      }
+    }
+  },
+  "macro_leaderboard": {
+    "BW_NUCLEAR_PRISM": {
+      "macro_nrmse": 0.03422883607436205,
+      "macro_mape_pct": 0.9822593693701223,
+      "pooled_p95_pct": 3.1850306427811983,
+      "global_safe_cov_pct": 95.0,
+      "macro_over_design_pct": 2.4216666412695442,
+      "macro_safe_gap_pct": 2.523640322963356,
+      "macro_mean_viol_pct": 0.09934154058945797
+    },
+    "Abl_NoConformalSafety": {
+      "macro_nrmse": 0.03422883607436205,
+      "macro_mape_pct": 0.9822593693701223,
+      "pooled_p95_pct": 3.1850306427811983,
+      "global_safe_cov_pct": 51.66666666666667,
+      "macro_over_design_pct": 0.0,
+      "macro_safe_gap_pct": 0.9822593693701223,
+      "macro_mean_viol_pct": 0.5445732205524282
+    },
+    "Abl_NoPhysicsAnchor": {
+      "macro_nrmse": 0.0560363940076607,
+      "macro_mape_pct": 1.8321962006741896,
+      "pooled_p95_pct": 5.718528247853843,
+      "global_safe_cov_pct": 95.55555555555556,
+      "macro_over_design_pct": 4.460160524826778,
+      "macro_safe_gap_pct": 4.415604910539327,
+      "macro_mean_viol_pct": 0.1569630084386796
+    },
+    "GPR_Mat52": {
+      "macro_nrmse": 0.06002586296642711,
+      "macro_mape_pct": 2.028373155932658,
+      "pooled_p95_pct": 6.580429525803018,
+      "global_safe_cov_pct": 95.27777777777777,
+      "macro_over_design_pct": 5.02191629017082,
+      "macro_safe_gap_pct": 4.931776040773573,
+      "macro_mean_viol_pct": 0.14646989836349547
+    },
+    "CatBoost_Direct": {
+      "macro_nrmse": 0.39055970917156313,
+      "macro_mape_pct": 12.700982472973758,
+      "pooled_p95_pct": 41.43423167309785,
+      "global_safe_cov_pct": 94.72222222222221,
+      "macro_over_design_pct": 29.066136677783632,
+      "macro_safe_gap_pct": 31.531008079029494,
+      "macro_mean_viol_pct": 0.9498962908763677
+    },
+    "LightGBM_Direct": {
+      "macro_nrmse": 0.40854458956280787,
+      "macro_mape_pct": 15.507943835404655,
+      "pooled_p95_pct": 58.48116816651743,
+      "global_safe_cov_pct": 96.11111111111111,
+      "macro_over_design_pct": 40.72548446291593,
+      "macro_safe_gap_pct": 46.52137311179161,
+      "macro_mean_viol_pct": 0.7693868327261111
+    },
+    "MLP_Direct": {
+      "macro_nrmse": 0.6759490325312737,
+      "macro_mape_pct": 25.118761344295798,
+      "pooled_p95_pct": 88.06795377268261,
+      "global_safe_cov_pct": 92.5,
+      "macro_over_design_pct": 58.936192296349176,
+      "macro_safe_gap_pct": 72.1295908127349,
+      "macro_mean_viol_pct": 1.2362026606252086
+    },
+    "Coarse_Nuclear_Only": {
+      "macro_nrmse": 0.9494426496624909,
+      "macro_mape_pct": 47.29424378009823,
+      "pooled_p95_pct": 75.37209536489885,
+      "global_safe_cov_pct": 95.55555555555556,
+      "macro_over_design_pct": 128.96498336319752,
+      "macro_safe_gap_pct": 75.11318147097471,
+      "macro_mean_viol_pct": 1.3504495664001466
+    }
+  },
+  "per_discipline": {
+    "Core2G_Reflected_Peaking": {
+      "BW_NUCLEAR_PRISM": {
+        "nrmse": 0.014677207736480707,
+        "mape_pct": 0.4138980149164823,
+        "p95_pct": 1.0955782048316733,
+        "safe_cov_pct": 98.33333333333333,
+        "over_design_pct": 2.1127148792883848,
+        "safe_gap_pct": 2.0508175844601753,
+        "mean_viol_pct": 0.0040230306593659155
+      },
+      "Abl_NoConformalSafety": {
+        "nrmse": 0.014677207736480707,
+        "mape_pct": 0.4138980149164823,
+        "p95_pct": 1.0955782048316733,
+        "safe_cov_pct": 46.666666666666664,
+        "over_design_pct": 0.0,
+        "safe_gap_pct": 0.4138980149164823,
+        "mean_viol_pct": 0.2407185282686277
+      },
+      "Abl_NoPhysicsAnchor": {
+        "nrmse": 0.014919169064580623,
+        "mape_pct": 0.4426781164193424,
+        "p95_pct": 0.9504835512665387,
+        "safe_cov_pct": 98.33333333333333,
+        "over_design_pct": 1.9901378796669682,
+        "safe_gap_pct": 1.9281303564470293,
+        "mean_viol_pct": 0.012175811018249811
+      },
+      "GPR_Mat52": {
+        "nrmse": 0.015003698134235468,
+        "mape_pct": 0.43975500936866446,
+        "p95_pct": 0.9242536484083701,
+        "safe_cov_pct": 96.66666666666667,
+        "over_design_pct": 1.4954651540615895,
+        "safe_gap_pct": 1.5287007074129926,
+        "mean_viol_pct": 0.049414127768905816
+      },
+      "CatBoost_Direct": {
+        "nrmse": 0.235298855243006,
+        "mape_pct": 4.520803298804212,
+        "p95_pct": 11.535932154218292,
+        "safe_cov_pct": 96.66666666666667,
+        "over_design_pct": 11.944620890135905,
+        "safe_gap_pct": 12.266570022164386,
+        "mean_viol_pct": 0.32119288307194155
+      },
+      "LightGBM_Direct": {
+        "nrmse": 0.1812531258836808,
+        "mape_pct": 4.504717884742699,
+        "p95_pct": 13.245310139536972,
+        "safe_cov_pct": 96.66666666666667,
+        "over_design_pct": 11.701672856638101,
+        "safe_gap_pct": 11.512345809757221,
+        "mean_viol_pct": 0.2498843324766253
+      },
+      "MLP_Direct": {
+        "nrmse": 0.6400518856863702,
+        "mape_pct": 18.372124679980228,
+        "p95_pct": 43.679031576228724,
+        "safe_cov_pct": 93.33333333333333,
+        "over_design_pct": 34.826219367158544,
+        "safe_gap_pct": 37.56565834727695,
+        "mean_viol_pct": 1.2253439204724133
+      },
+      "Coarse_Nuclear_Only": {
+        "nrmse": 1.0227949273763388,
+        "mape_pct": 41.7034724050642,
+        "p95_pct": 71.41775155319895,
+        "safe_cov_pct": 86.66666666666667,
+        "over_design_pct": 49.20125001172394,
+        "safe_gap_pct": 93.92565275764281,
+        "mean_viol_pct": 1.9126537159059547
+      }
+    },
+    "Kinetics6G_XeDoppler_Surge": {
+      "BW_NUCLEAR_PRISM": {
+        "nrmse": 0.09634935664658797,
+        "mape_pct": 1.4703329944758095,
+        "p95_pct": 5.670767213225454,
+        "safe_cov_pct": 96.66666666666667,
+        "over_design_pct": 4.557074056390333,
+        "safe_gap_pct": 4.769356802763315,
+        "mean_viol_pct": 0.048632493637064206
+      },
+      "Abl_NoConformalSafety": {
+        "nrmse": 0.09634935664658797,
+        "mape_pct": 1.4703329944758095,
+        "p95_pct": 5.670767213225454,
+        "safe_cov_pct": 55.00000000000001,
+        "over_design_pct": 0.0,
+        "safe_gap_pct": 1.4703329944758095,
+        "mean_viol_pct": 0.6761797940742982
+      },
+      "Abl_NoPhysicsAnchor": {
+        "nrmse": 0.15078505684871846,
+        "mape_pct": 1.3696163260266636,
+        "p95_pct": 4.822763963327713,
+        "safe_cov_pct": 98.33333333333333,
+        "over_design_pct": 4.146804344240021,
+        "safe_gap_pct": 4.093042523299,
+        "mean_viol_pct": 0.15095469010717447
+      },
+      "GPR_Mat52": {
+        "nrmse": 0.15208137613466788,
+        "mape_pct": 1.3689541563761118,
+        "p95_pct": 4.842833666195186,
+        "safe_cov_pct": 96.66666666666667,
+        "over_design_pct": 3.4472170384876146,
+        "safe_gap_pct": 3.5362829615418874,
+        "mean_viol_pct": 0.21485946164224423
+      },
+      "CatBoost_Direct": {
+        "nrmse": 0.588768071640469,
+        "mape_pct": 9.810430936517538,
+        "p95_pct": 24.46863261486741,
+        "safe_cov_pct": 95.0,
+        "over_design_pct": 21.424837774520594,
+        "safe_gap_pct": 24.48521770143496,
+        "mean_viol_pct": 1.0160012647143912
+      },
+      "LightGBM_Direct": {
+        "nrmse": 0.6528562816030907,
+        "mape_pct": 13.055334230987063,
+        "p95_pct": 41.72735196012699,
+        "safe_cov_pct": 96.66666666666667,
+        "over_design_pct": 33.23531507534611,
+        "safe_gap_pct": 38.89422488919969,
+        "mean_viol_pct": 1.0224439826066074
+      },
+      "MLP_Direct": {
+        "nrmse": 0.3174344639212988,
+        "mape_pct": 15.903150352104579,
+        "p95_pct": 48.957130543557874,
+        "safe_cov_pct": 96.66666666666667,
+        "over_design_pct": 34.06056956023144,
+        "safe_gap_pct": 35.62240907436994,
+        "mean_viol_pct": 0.059776477133603574
+      },
+      "Coarse_Nuclear_Only": {
+        "nrmse": 0.9110637012465759,
+        "mape_pct": 18.573409584471353,
+        "p95_pct": 48.59725228271338,
+        "safe_cov_pct": 96.66666666666667,
+        "over_design_pct": 135.37138085970682,
+        "safe_gap_pct": 123.2883130157043,
+        "mean_viol_pct": 1.4687122907674952
+      }
+    },
+    "FuelPin_Subchannel_DNBR": {
+      "BW_NUCLEAR_PRISM": {
+        "nrmse": 0.05105600743732775,
+        "mape_pct": 2.6006596934612567,
+        "p95_pct": 8.331796515103559,
+        "safe_cov_pct": 93.33333333333333,
+        "over_design_pct": 5.042880487693441,
+        "safe_gap_pct": 5.525105358942879,
+        "mean_viol_pct": 0.4366007302313476
+      },
+      "Abl_NoConformalSafety": {
+        "nrmse": 0.05105600743732775,
+        "mape_pct": 2.6006596934612567,
+        "p95_pct": 8.331796515103559,
+        "safe_cov_pct": 53.333333333333336,
+        "over_design_pct": 0.0,
+        "safe_gap_pct": 2.6006596934612567,
+        "mean_viol_pct": 1.5262337988407189
+      },
+      "Abl_NoPhysicsAnchor": {
+        "nrmse": 0.07958680287321386,
+        "mape_pct": 4.796676737149696,
+        "p95_pct": 11.301434470963827,
+        "safe_cov_pct": 96.66666666666667,
+        "over_design_pct": 11.586377885899173,
+        "safe_gap_pct": 11.41707759964468,
+        "mean_viol_pct": 0.6758371312225981
+      },
+      "GPR_Mat52": {
+        "nrmse": 0.09247364155724597,
+        "mape_pct": 5.706339938245248,
+        "p95_pct": 12.948176398581735,
+        "safe_cov_pct": 96.66666666666667,
+        "over_design_pct": 16.337605316441547,
+        "safe_gap_pct": 15.524005310602984,
+        "mean_viol_pct": 0.4734929515153295
+      },
+      "CatBoost_Direct": {
+        "nrmse": 0.25543022086515194,
+        "mape_pct": 12.605059237385808,
+        "p95_pct": 35.95642298072899,
+        "safe_cov_pct": 96.66666666666667,
+        "over_design_pct": 36.95620655645994,
+        "safe_gap_pct": 37.69461607816179,
+        "mean_viol_pct": 1.3002089679493811
+      },
+      "LightGBM_Direct": {
+        "nrmse": 0.2968874433679438,
+        "mape_pct": 15.294107466756884,
+        "p95_pct": 39.0070675329444,
+        "safe_cov_pct": 96.66666666666667,
+        "over_design_pct": 32.07791316838463,
+        "safe_gap_pct": 32.790587093228496,
+        "mean_viol_pct": 2.0285291631780247
+      },
+      "MLP_Direct": {
+        "nrmse": 0.24883078711882664,
+        "mape_pct": 13.321668754155573,
+        "p95_pct": 33.277017143735186,
+        "safe_cov_pct": 95.0,
+        "over_design_pct": 25.413712472531497,
+        "safe_gap_pct": 24.206260647725568,
+        "mean_viol_pct": 1.0409062575321761
+      },
+      "Coarse_Nuclear_Only": {
+        "nrmse": 0.850977105994082,
+        "mape_pct": 67.19481668063794,
+        "p95_pct": 264.6349255853944,
+        "safe_cov_pct": 93.33333333333333,
+        "over_design_pct": 60.294706074993506,
+        "safe_gap_pct": 42.81081464456887,
+        "mean_viol_pct": 4.519142676005936
+      }
+    },
+    "ShieldSN_MultiLayer_Dose": {
+      "BW_NUCLEAR_PRISM": {
+        "nrmse": 0.0066277104535961105,
+        "mape_pct": 0.1314097841224713,
+        "p95_pct": 0.42046125531389367,
+        "safe_cov_pct": 100.0,
+        "over_design_pct": 0.4020944729838526,
+        "safe_gap_pct": 0.4208758348455663,
+        "mean_viol_pct": 0.0
+      },
+      "Abl_NoConformalSafety": {
+        "nrmse": 0.0066277104535961105,
+        "mape_pct": 0.1314097841224713,
+        "p95_pct": 0.42046125531389367,
+        "safe_cov_pct": 55.00000000000001,
+        "over_design_pct": 0.0,
+        "safe_gap_pct": 0.1314097841224713,
+        "mean_viol_pct": 0.05638185419640461
+      },
+      "Abl_NoPhysicsAnchor": {
+        "nrmse": 0.021868270610613107,
+        "mape_pct": 1.7968046398269044,
+        "p95_pct": 5.263343570321477,
+        "safe_cov_pct": 91.66666666666666,
+        "over_design_pct": 2.666467332842109,
+        "safe_gap_pct": 3.0501420814031865,
+        "mean_viol_pct": 0.047272112450930825
+      },
+      "GPR_Mat52": {
+        "nrmse": 0.029844855385949356,
+        "mape_pct": 1.9980406557014034,
+        "p95_pct": 4.82761921627987,
+        "safe_cov_pct": 88.33333333333333,
+        "over_design_pct": 2.6752765893293016,
+        "safe_gap_pct": 3.2363223083693584,
+        "mean_viol_pct": 0.11233528100844736
+      },
+      "CatBoost_Direct": {
+        "nrmse": 0.6217221459559412,
+        "mape_pct": 28.180645403165293,
+        "p95_pct": 64.3913180549892,
+        "safe_cov_pct": 85.0,
+        "over_design_pct": 58.378097718298015,
+        "safe_gap_pct": 69.73793540452546,
+        "mean_viol_pct": 2.7413514385862827
+      },
+      "LightGBM_Direct": {
+        "nrmse": 0.6487100696198481,
+        "mape_pct": 36.65092444163335,
+        "p95_pct": 99.73255831849633,
+        "safe_cov_pct": 93.33333333333333,
+        "over_design_pct": 119.3994357470948,
+        "safe_gap_pct": 147.12888597898024,
+        "mean_viol_pct": 0.9660047771500794
+      },
+      "MLP_Direct": {
+        "nrmse": 0.30937999844605724,
+        "mape_pct": 37.49841833129484,
+        "p95_pct": 129.94544381721906,
+        "safe_cov_pct": 85.0,
+        "over_design_pct": 62.93596516642322,
+        "safe_gap_pct": 83.10088312921292,
+        "mean_viol_pct": 3.705601033480939
+      },
+      "Coarse_Nuclear_Only": {
+        "nrmse": 0.4322772738718672,
+        "mape_pct": 62.4086292982079,
+        "p95_pct": 75.73502900556585,
+        "safe_cov_pct": 98.33333333333333,
+        "over_design_pct": 341.9328839772889,
+        "safe_gap_pct": 66.30958917263861,
+        "mean_viol_pct": 0.09048025180756063
+      }
+    },
+    "Tokamak_GradShafranov_q95": {
+      "BW_NUCLEAR_PRISM": {
+        "nrmse": 0.02270377005122369,
+        "mape_pct": 1.059923753990295,
+        "p95_pct": 2.783184091532042,
+        "safe_cov_pct": 90.0,
+        "over_design_pct": 2.0045736313932037,
+        "safe_gap_pct": 1.8823678186114696,
+        "mean_viol_pct": 0.06015671150863914
+      },
+      "Abl_NoConformalSafety": {
+        "nrmse": 0.02270377005122369,
+        "mape_pct": 1.059923753990295,
+        "p95_pct": 2.783184091532042,
+        "safe_cov_pct": 43.333333333333336,
+        "over_design_pct": 0.0,
+        "safe_gap_pct": 1.059923753990295,
+        "mean_viol_pct": 0.6538947372779743
+      },
+      "Abl_NoPhysicsAnchor": {
+        "nrmse": 0.04622536676496758,
+        "mape_pct": 1.9907382505217162,
+        "p95_pct": 4.518931358254158,
+        "safe_cov_pct": 91.66666666666666,
+        "over_design_pct": 4.571053348408045,
+        "safe_gap_pct": 4.1768785496279115,
+        "mean_viol_pct": 0.040713049627546384
+      },
+      "GPR_Mat52": {
+        "nrmse": 0.04792439702963143,
+        "mape_pct": 2.034224252755483,
+        "p95_pct": 4.697441821315105,
+        "safe_cov_pct": 98.33333333333333,
+        "over_design_pct": 4.66835676149392,
+        "safe_gap_pct": 4.200634186141908,
+        "mean_viol_pct": 0.010294185919485796
+      },
+      "CatBoost_Direct": {
+        "nrmse": 0.43538898564980794,
+        "mape_pct": 15.621673868515867,
+        "p95_pct": 34.668797233640866,
+        "safe_cov_pct": 96.66666666666667,
+        "over_design_pct": 29.00595431592966,
+        "safe_gap_pct": 27.844850648496738,
+        "mean_viol_pct": 0.26618447370600734
+      },
+      "LightGBM_Direct": {
+        "nrmse": 0.4667798470647359,
+        "mape_pct": 17.733425790849708,
+        "p95_pct": 39.72556038934227,
+        "safe_cov_pct": 96.66666666666667,
+        "over_design_pct": 32.58568304509278,
+        "safe_gap_pct": 32.51180119014397,
+        "mean_viol_pct": 0.2682705909196902
+      },
+      "MLP_Direct": {
+        "nrmse": 0.29984262422093677,
+        "mape_pct": 13.373139676778727,
+        "p95_pct": 30.029070925841296,
+        "safe_cov_pct": 86.66666666666667,
+        "over_design_pct": 18.229794268397672,
+        "safe_gap_pct": 20.231833547732826,
+        "mean_viol_pct": 0.8735500810709925
+      },
+      "Coarse_Nuclear_Only": {
+        "nrmse": 1.0686219655258116,
+        "mape_pct": 54.852136591284996,
+        "p95_pct": 66.51676721963922,
+        "safe_cov_pct": 100.0,
+        "over_design_pct": 36.03127590632724,
+        "safe_gap_pct": 71.11948782189086,
+        "mean_viol_pct": 0.0
+      }
+    },
+    "Divertor_ELM_PeakTemp": {
+      "BW_NUCLEAR_PRISM": {
+        "nrmse": 0.013958964120956078,
+        "mape_pct": 0.2173319752544171,
+        "p95_pct": 0.7156952276598991,
+        "safe_cov_pct": 91.66666666666666,
+        "over_design_pct": 0.4106623198680497,
+        "safe_gap_pct": 0.4933185381567314,
+        "mean_viol_pct": 0.04663627750033096
+      },
+      "Abl_NoConformalSafety": {
+        "nrmse": 0.013958964120956078,
+        "mape_pct": 0.2173319752544171,
+        "p95_pct": 0.7156952276598991,
+        "safe_cov_pct": 56.666666666666664,
+        "over_design_pct": 0.0,
+        "safe_gap_pct": 0.2173319752544171,
+        "mean_viol_pct": 0.11403061065654573
+      },
+      "Abl_NoPhysicsAnchor": {
+        "nrmse": 0.02283369788387065,
+        "mape_pct": 0.5966631341008144,
+        "p95_pct": 1.6450645406421474,
+        "safe_cov_pct": 96.66666666666667,
+        "over_design_pct": 1.8001223579043528,
+        "safe_gap_pct": 1.828358352814151,
+        "mean_viol_pct": 0.014825256205577914
+      },
+      "GPR_Mat52": {
+        "nrmse": 0.0228272095568326,
+        "mape_pct": 0.6229249231490351,
+        "p95_pct": 1.7378325820059677,
+        "safe_cov_pct": 95.0,
+        "over_design_pct": 1.5075768812109436,
+        "safe_gap_pct": 1.5647107705723116,
+        "mean_viol_pct": 0.018423382326560107
+      },
+      "CatBoost_Direct": {
+        "nrmse": 0.20674997567500272,
+        "mape_pct": 5.467282093453819,
+        "p95_pct": 15.174184502937576,
+        "safe_cov_pct": 98.33333333333333,
+        "over_design_pct": 16.687102811357725,
+        "safe_gap_pct": 17.156858619393635,
+        "mean_viol_pct": 0.05443871723020177
+      },
+      "LightGBM_Direct": {
+        "nrmse": 0.20478076983754787,
+        "mape_pct": 5.8091531974582455,
+        "p95_pct": 14.528561354975796,
+        "safe_cov_pct": 96.66666666666667,
+        "over_design_pct": 15.352886884939151,
+        "safe_gap_pct": 16.29039370944005,
+        "mean_viol_pct": 0.08118815002563891
+      },
+      "MLP_Direct": {
+        "nrmse": 2.2401544357941523,
+        "mape_pct": 52.244066271460845,
+        "p95_pct": 145.14647558010597,
+        "safe_cov_pct": 98.33333333333333,
+        "over_design_pct": 178.15089294335266,
+        "safe_gap_pct": 232.0505001300911,
+        "mean_viol_pct": 0.5120381940611273
+      },
+      "Coarse_Nuclear_Only": {
+        "nrmse": 1.4109209239602698,
+        "mape_pct": 39.032998120922954,
+        "p95_pct": 57.320943450332884,
+        "safe_cov_pct": 98.33333333333333,
+        "over_design_pct": 150.95840334914485,
+        "safe_gap_pct": 53.22523141340274,
+        "mean_viol_pct": 0.11170846391393224
+      }
+    }
+  },
+  "wilcoxon_360_two_sided": {
+    "Abl_NoPhysicsAnchor": {
+      "p_rel_err": 2.1936800201472466e-18,
+      "p_over_design": 8.602398701301232e-37,
+      "p_safe_gap": 5.652237256461606e-26,
+      "prism_better_err": true,
+      "prism_better_od": true,
+      "prism_better_gap": true
+    },
+    "GPR_Mat52": {
+      "p_rel_err": 2.1940068427962067e-20,
+      "p_over_design": 3.2469040997378287e-28,
+      "p_safe_gap": 5.016625744163519e-21,
+      "prism_better_err": true,
+      "prism_better_od": true,
+      "prism_better_gap": true
+    },
+    "CatBoost_Direct": {
+      "p_rel_err": 2.0654112998824685e-59,
+      "p_over_design": 9.38835441166214e-61,
+      "p_safe_gap": 3.687156389223102e-60,
+      "prism_better_err": true,
+      "prism_better_od": true,
+      "prism_better_gap": true
+    },
+    "LightGBM_Direct": {
+      "p_rel_err": 2.2404108484410977e-58,
+      "p_over_design": 9.383013036995047e-61,
+      "p_safe_gap": 1.259456867612247e-60,
+      "prism_better_err": true,
+      "prism_better_od": true,
+      "prism_better_gap": true
+    },
+    "MLP_Direct": {
+      "p_rel_err": 3.148450422337822e-60,
+      "p_over_design": 9.369286003720194e-61,
+      "p_safe_gap": 5.357881358465898e-60,
+      "prism_better_err": true,
+      "prism_better_od": true,
+      "prism_better_gap": true
+    },
+    "Coarse_Nuclear_Only": {
+      "p_rel_err": 1.013759762949691e-60,
+      "p_over_design": 9.34765629131307e-61,
+      "p_safe_gap": 9.403579473481193e-61,
+      "prism_better_err": true,
+      "prism_better_od": true,
+      "prism_better_gap": true
+    }
+  },
+  "learned_stack_weights": {
+    "Core2G_Reflected_Peaking": {
+      "ARD-GPR": 0.9977684495782718,
+      "Iso-GPR": 0.0022315504217282037,
+      "LightGBM": 0.0,
+      "CatBoost": 0.0,
+      "Ridge": 0.0,
+      "Const-Prior": 2.507581577556172e-18
+    },
+    "Kinetics6G_XeDoppler_Surge": {
+      "ARD-GPR": 0.9999999999999998,
+      "Iso-GPR": 0.0,
+      "LightGBM": 0.0,
+      "CatBoost": 0.0,
+      "Ridge": 0.0,
+      "Const-Prior": 2.2619421144810907e-16
+    },
+    "FuelPin_Subchannel_DNBR": {
+      "ARD-GPR": 0.8001591690786898,
+      "Iso-GPR": 8.417241180384972e-17,
+      "LightGBM": 0.0,
+      "CatBoost": 0.19984083092130997,
+      "Ridge": 0.0,
+      "Const-Prior": 0.0
+    },
+    "ShieldSN_MultiLayer_Dose": {
+      "ARD-GPR": 0.7692205077939276,
+      "Iso-GPR": 0.23077949220607238,
+      "LightGBM": 7.729929467410094e-19,
+      "CatBoost": 4.218872636548229e-18,
+      "Ridge": 0.0,
+      "Const-Prior": 2.2401295041167896e-18
+    },
+    "Tokamak_GradShafranov_q95": {
+      "ARD-GPR": 0.8751730297478585,
+      "Iso-GPR": 0.0,
+      "LightGBM": 4.360788623378794e-18,
+      "CatBoost": 2.681580274395048e-18,
+      "Ridge": 0.1248269702521416,
+      "Const-Prior": 1.2214606847359345e-18
+    },
+    "Divertor_ELM_PeakTemp": {
+      "ARD-GPR": 0.9647035970387852,
+      "Iso-GPR": 0.025046203220491347,
+      "LightGBM": 2.4880798732207025e-18,
+      "CatBoost": 0.00916592498848473,
+      "Ridge": 0.0002970061520256998,
+      "Const-Prior": 0.0007872686002131645
+    }
+  },
+  "conformal_quantiles": {
+    "Core2G_Reflected_Peaking": 0.018273928590772648,
+    "Kinetics6G_XeDoppler_Surge": 0.03576488532057605,
+    "FuelPin_Subchannel_DNBR": 0.04639375504788932,
+    "ShieldSN_MultiLayer_Dose": 0.003304560342131483,
+    "Tokamak_GradShafranov_q95": 0.021530694925873766,
+    "Divertor_ELM_PeakTemp": 0.003559753574638799
+  }
+}
